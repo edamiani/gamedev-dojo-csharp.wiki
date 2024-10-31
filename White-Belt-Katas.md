@@ -1,4 +1,4 @@
-# 1. Drill 1 - Console Output and Input
+# 1. Kata - Console Output and Input
 **Requirements:**
 1. Prompt the player to enter their name.
 2. Read the player’s name from the console.
@@ -128,7 +128,7 @@ else
 
 - **String.ToLower()**: A .NET method that converts a string to lowercase, enabling case-insensitive comparisons by making both values lowercase before comparison.
 
-# 5. Drill 2 - Variables and Data Types
+# 5. Kata - Variables and Data Types
 **Requirements:**
 1. Declare and initialize variables for a character’s attributes, using different data types:
     - Name: `string`
@@ -195,7 +195,7 @@ while (enemiesSpawned < maxEnemies)
 }
 ```
 
-# 7. Drill 3 - Conditionals
+# 7. Kata - Conditionals
 **Requirements:**
 
 1. Declare a `playerLuck` variable with a value between 1 and 10.
@@ -239,7 +239,7 @@ if (choice == "open")
 }
 ```
 
-# 8. Drill 4 - Loops
+# 8. Kata - Loops
 **Requirements:**
 
 1. Use a `for` loop to simulate multiple waves of enemies (e.g., 3 waves), with each wave containing a set number of enemies (e.g., 4).

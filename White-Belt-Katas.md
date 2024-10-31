@@ -24,7 +24,7 @@ Fantastic! You seem ready to take on any challenge!
 - **String Interpolation (`$"{variable}"`)**: Allows embedding variables directly into strings for a clean and readable format.
 - **int.Parse**: Converts a string to an integer. It throws an error if the string isn’t a valid number, so it’s useful when the input is known to be numeric.
 
-# 2. Micro-Kata - Variable Practice
+# 2. Mini-Kata - Variable Practice
 **Requirements:**
 1. Declare and initialize variables for a character’s name, health points, attack power, magic ability status, and currency amount.
 2. Use appropriate data types:
@@ -55,7 +55,7 @@ Gold Coins: 24.75
     - **bool**: Boolean values `true` or `false` (e.g., magic ability).
     - **char**: Single characters, useful for ranks or identifiers (e.g., rank).
 
-# 3. Micro-Kata - Variable Practice with Type Conversion
+# 3. Mini-Kata - Variable Practice with Type Conversion
 **Requirements:**
 
 1. Declare and initialize the following variables:
@@ -92,7 +92,7 @@ if (int.TryParse("123", out int result))
 }
 ```
 
-# 4. Micro-Kata - Conditionals Challenge
+# 4. Mini-Kata - Conditionals Challenge
 **Requirements:**
 
 1. Declare a `playerLuck` variable with a value between 1 and 10.
@@ -157,7 +157,7 @@ Points needed to reach next level: 174.25
 **C# Features:**
 - **Arithmetic Operations**: Operations like addition (`+`), subtraction (`-`), multiplication (`*`), and division (`/`) are basic math operators in C#. For example, `pointsToNextLevel = nextLevelThreshold - experiencePoints`.
 
-# 6. Micro-Kata - Basic Loops
+# 6. Mini-Kata - Basic Loops
 **Requirements:**
 
 1. Use a `for` loop to spawn a specific number of enemies (e.g., 5).

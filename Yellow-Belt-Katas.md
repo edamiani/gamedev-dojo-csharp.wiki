@@ -42,7 +42,7 @@
 - **When to Apply**: When user input or external data could lead to unexpected states. Fail fast helps prevent bugs from propagating by catching issues early.
 - **Example**: Validate user input in the `Main` method to ensure only numbers are used for choices and actions.
 
-# 1. Mini-Kata - Simple Methods
+# 1. Mini-Kata 5 - Simple Methods
 
 #### Requirements
 
@@ -89,7 +89,7 @@ Player Arin healed 15 health points!
 - **Methods with Multiple Parameters**: Methods can accept multiple parameters, allowing for more detailed information in a single call. This helps make methods flexible and useful in different contexts.
 - **String Interpolation (`$"{variable}"`)**: Embeds variables directly into strings to make messages more readable and maintainable.
 
-# 3. Mini-Kata - Arrays and Lists Practice
+# 3. Mini-Kata 6 - Arrays and Lists Practice
 
 #### Requirements
 
@@ -171,7 +171,7 @@ Total Items in Inventory: 4
 - **List.Remove**: Removes a specified item from the list.
 - **List.Count**: A property that returns the current number of elements in the list.
 
-# 5. Mini-Kata - Object Instantiation
+# 5. Mini-Kata 7 - Object Instantiation
 
 #### Requirements
 

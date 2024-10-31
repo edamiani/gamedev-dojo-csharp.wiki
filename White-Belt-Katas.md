@@ -86,7 +86,10 @@ Parsing failed: 'invalid' is not a number.
 - **Convert.ToInt32**: Part of the `Convert` class, it rounds numbers to the nearest integer for safer conversions than `int.Parse`.
 - **TryParse**: Safely converts a string by outputting `false` if the conversion fails. For example:
 ```c#
-if (int.TryParse("123", out int result)) { /* result now holds 123 */ }
+if (int.TryParse("123", out int result)) 
+{ 
+	/* result now holds 123 */ 
+}
 ```
 
 # 4. Micro-Kata - Conditionals Challenge

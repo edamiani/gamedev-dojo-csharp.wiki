@@ -63,7 +63,7 @@ Player healed 10 health points!
 - **Methods**: A reusable block of code that performs a specific task. Methods help organize code and make it modular. In this kata, each method performs a unique action: `Attack` deals damage, and `Heal` restores health.
     - **Method Parameters**: Variables passed to methods, allowing different values to be used each time the method is called. Here, `damage` and `healAmount` parameters allow us to change the output based on the input values.
 
-# 2. Drill 5 - Methods and Parameters
+# 2. Kata 5 - Methods and Parameters
 
 #### Requirements
 
@@ -125,7 +125,7 @@ Helmet
 - **foreach Loop**: A loop that iterates over each element in a collection, useful for processing each item in arrays and lists without manually handling indexes.
 - **List.Add**: A .NET method to add an item to the end of a list, demonstrating the dynamic nature of lists.
 
-# 4. Drill 6 - Arrays and Lists
+# 4. Kata 6 - Arrays and Lists
 
 #### Requirements
 
@@ -209,7 +209,7 @@ Damage: 10
 - **Properties**: Variables defined within a class that describe its state. Here, properties like `Name`, `Health`, and `Level` define the player’s state.
 - **Object Instantiation (`new` keyword)**: Creates an instance of a class (an object). Each object can have different values for its properties.
 
-# 6. Drill 7 - Classes and Objects
+# 6. Kata 7 - Classes and Objects
 
 #### Requirements
 
@@ -250,7 +250,7 @@ Player Arin gains 50 experience points.
 - **Method Invocation on Objects**: Calls methods on instances of `Player` and `Enemy` to simulate interactions, like attacking and taking damage.
 - **Conditional Logic in Methods**: The `TakeDamage` method includes a conditional statement to check if the enemy’s health has reached zero.
 
-# 7. Drill 8 - Encapsulation and Access Modifiers
+# 7. Kata 8 - Encapsulation and Access Modifiers
 
 #### Requirements
 

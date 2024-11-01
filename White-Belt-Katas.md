@@ -61,7 +61,7 @@ In C#, private members and local variables usually follow the camelCase conventi
 [C# identifier naming rules and conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names#naming-conventions)
 
 ### Note 2
-Boolean variables' names usually should start with `is`, `has`, or `should`, implying a question that can be answered with true or false (e.g., `isParalyzed`, `hasTarget`, `shouldFlee`).
+Boolean variables' names usually should start with `is`, `has`, or `should`, implying a question that can be answered with `true` or `false` (e.g., `isParalyzed`, `hasTarget`, `shouldFlee`).
 
 # 3. Mini-Kata 2 - Variable Practice with Type Conversion
 **Requirements:**

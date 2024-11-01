@@ -1,5 +1,5 @@
 # 1. Kata 1 - Console Output and Input
-**Requirements:**
+## Requirements
 1. Prompt the player to enter their name.
 2. Read the player’s name from the console.
 3. Greet the player using their name, displaying a personalized message.
@@ -8,7 +8,8 @@
     - 7 or higher: Display an enthusiastic response.
     - Lower than 7: Display a message encouraging the player.
 
-**Expected Outcome:** The program should ask for the player's name and excitement level, then respond accordingly. Example output might include:
+## Expected Outcome
+The program should ask for the player's name and excitement level, then respond accordingly. Example output might include:
 ```
 Welcome, brave adventurer! What is your name?
 > Arin
@@ -18,7 +19,7 @@ On a scale of 1 to 10, how excited are you to start this quest?
 Fantastic! You seem ready to take on any challenge!
 ```
 
-**C# Features:**
+## C# Features
 - **Console.WriteLine**: Outputs text to the console. For example, `Console.WriteLine("Hello")` prints "Hello" on the screen.
 - **Console.ReadLine**: Waits for user input and returns it as a string, which can be stored in a variable.
 - **String Interpolation (`$"{variable}"`)**: Allows embedding variables directly into strings for a clean and readable format.

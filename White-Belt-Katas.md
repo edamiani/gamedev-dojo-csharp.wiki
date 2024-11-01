@@ -52,23 +52,32 @@ Gold Coins: 24.75
     - **int**: Integer values (e.g., health points).
     - **float**: Floating-point numbers for less precision, ending with an `f` (e.g., attack power).
     - **double**: More precise floating-point numbers for detailed values (e.g., currency).
-    - **bool**: Boolean values `true` or `false` (e.g., magic ability).
+    - **bool**: Boolean values `true` or `false` (e.g., to check if the character is paralyzed).
     - **char**: Single characters, useful for ranks or identifiers (e.g., rank).
+
+**Tip 1**
+In C#, private members and local variables usually follow the camelCase convention, where each word in a variable name begins with a capital letter, except for the first word (e.g., unnecessarilyBigVariableName). Private members usually also prepend an underscore to the variable name (e.g., _unnecessarilyBigVariableName). You can check Microsoft's C# coding conventions here:
+
+[C# identifier naming rules and conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names#naming-conventions)
+
+**Tip 2**
+Boolean variables' names usually should start with `is`, `has`, or `should`, implying a question that can be answered with true or false (e.g., `isParalyzed`, `hasTarget`, `shouldFlee`).
 
 # 3. Mini-Kata 2 - Variable Practice with Type Conversion
 **Requirements:**
 
 1. Declare and initialize the following variables:
-    - `healthPoints` as an `int` (e.g., 100).
-    - `experiencePoints` as a `double` (e.g., 250.75).
-    - `attackPower` as a `float` (e.g., 30.5).
-    - `characterName` as a `string` (e.g., "Arin").
+    - Name: `string`
+    - Health Points: `int`
+    - Attack Power: `float`
+    - Is Paralyzed: `bool`
+    - Currency Amount: `double`
 2. Demonstrate the following conversions:
     - Implicit Conversion: Convert `healthPoints` (int) to `double`.
     - Explicit Conversion (Casting): Convert `attackPower` (float) to `int`.
     - Using the `Convert` Class: Convert `experiencePoints` (double) to `int`.
-    - Parsing a `string` to an `int` by converting `"150"` to an integer value.
-    - Safe Conversion using `TryParse`: Attempt to parse an invalid string (e.g., "invalid") to an integer and check if it’s successful.
+    - Parsing a `string` to a `double` by converting `"150.3333333"` to a `double` value.
+    - Safe Conversion using `TryParse`: Attempt to parse an invalid string (e.g., the character's name) to an integer and check if it’s successful.
 3. Display all variables and results of conversions in the console.
 
 **Expected Outcome:** The program should show the result of each conversion with a message indicating how it was achieved. Example output:
@@ -76,7 +85,7 @@ Gold Coins: 24.75
 Health as double (implicit conversion): 100
 Attack Power as int (explicit conversion): 30
 Experience as int (using Convert): 250
-Gold Coins (parsed from string): 150
+Gold Coins (parsed from string): 150.3333333
 Parsing failed: 'invalid' is not a number.
 ```
 

@@ -55,14 +55,12 @@ Gold Coins: 24.75
     - **bool**: Boolean values `true` or `false` (e.g., to check if the character is paralyzed).
     - **char**: Single characters, useful for ranks or identifiers (e.g., rank).
 
-**Note 1**
-
+### Note 1
 In C#, private members and local variables usually follow the camelCase convention, where each word in a variable name begins with a capital letter, except for the first word (e.g., unnecessarilyBigVariableName). Private members usually also prepend an underscore to the variable name (e.g., _unnecessarilyBigVariableName). You can check Microsoft's C# coding conventions here:
 
 [C# identifier naming rules and conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names#naming-conventions)
 
-**Note 2**
-
+### Note 2
 Boolean variables' names usually should start with `is`, `has`, or `should`, implying a question that can be answered with true or false (e.g., `isParalyzed`, `hasTarget`, `shouldFlee`).
 
 # 3. Mini-Kata 2 - Variable Practice with Type Conversion

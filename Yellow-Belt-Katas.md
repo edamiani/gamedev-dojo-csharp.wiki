@@ -320,7 +320,7 @@ Merchant's inventory: Sword, Shield, Potion
 #### Requirements
 
 1. Identify similarities among `Player`, `Enemy`, `NPC`, and `Merchant` from Kata 9.
-2. Create interfaces for common behaviors:
+2. Create interfaces for common behaviors.
 3. Refactor classes to implement interfaces and demonstrate polymorphic behavior by calling `Speak` and `TakeDamage` through the interface.
 
 #### Expected Outcome

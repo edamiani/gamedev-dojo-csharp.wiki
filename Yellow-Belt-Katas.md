@@ -62,7 +62,7 @@ Player healed 10 health points!
 
 - **Methods**: A reusable block of code that performs a specific task. Methods help organize code and make it modular. In this kata, each method performs a unique action: `Attack` deals damage, and `Heal` restores health.
 - **Static methods**: Each method should be declared with the keyword `static`, meaning they can be called without creating an instance of the class.
-    - **Method Parameters**: Variables passed to methods, allowing different values to be used each time the method is called. Here, `damage` and `healAmount` parameters allow us to change the output based on the input values.
+- **Method Parameters**: Variables passed to methods, allowing different values to be used each time the method is called. Here, `damage` and `healAmount` parameters allow us to change the output based on the input values.
 
 # 2. Kata 5 - Methods and Parameters
 

@@ -71,6 +71,7 @@ Boolean variables' names usually should start with `is`, `has`, or `should`, imp
     - Name: `string`
     - Health Points: `int`
     - Attack Power: `float`
+    - Experience Points: `float`
     - Is Paralyzed: `bool`
     - Currency Amount: `double`
 2. Demonstrate the following conversions:

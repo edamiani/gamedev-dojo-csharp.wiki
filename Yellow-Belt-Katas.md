@@ -282,48 +282,97 @@ Congratulations! You leveled up to Level 2.
 - **Property Validation**: Allows checks in the property setter to enforce specific conditions, like preventing negative values.
 - **Calling Methods within Methods**: Calling `LevelUp()` from `GainExperience` demonstrates how methods can interact to manage class behavior.
 
-# 8. Exam Kata - Text-Based Dungeon Crawler
+# 8. Kata 9 - Object Instantiation with Additional Classes
 
 #### Requirements
 
-1. Define a `Player` class with the following properties and methods:
-    
-    - **Properties**:
-        - `Name` (string): The player's name.
-        - `Health` (int): The player’s health points.
-        - `Level` (int): The player’s level.
-        - `Experience` (int): The player’s experience points.
-    - **Methods**:
-        - `Attack(Enemy enemy)`: Simulates an attack on an enemy. Deals a fixed amount of damage and reduces the enemy’s health.
-        - `TakeDamage(int damage)`: Reduces the player’s health by a specified amount.
-        - `GainExperience(int exp)`: Increases the player’s experience points and levels up if experience reaches 100.
-        - `IsAlive()`: Returns `true` if `Health` > 0, otherwise `false`.
-2. Define an `Enemy` class with the following properties and methods:
-    
-    - **Properties**:
-        - `Type` (string): The type of enemy (e.g., "Goblin", "Troll").
-        - `Health` (int): The enemy’s health points.
-        - `Damage` (int): The enemy’s attack damage.
-    - **Methods**:
-        - `TakeDamage(int damage)`: Reduces the enemy’s health by a specified amount and displays a message if defeated.
-        - `IsAlive()`: Returns `true` if `Health` > 0, otherwise `false`.
-3. Implement the game loop:
-    
-    - Prompt the player to enter their name and initialize the `Player`.
-    - Randomly spawn an enemy in each round with a random type, health, and damage.
-    - Allow the player to choose an action each round:
-        - Attack the enemy.
-        - Heal the player (restores a fixed amount of health).
-    - If the player attacks, reduce the enemy’s health. If the enemy survives, it counterattacks.
-    - End the game if the player’s health reaches zero.
-    - When the player defeats an enemy, award experience points. Level up if experience reaches 100.
+1. Define four classes: `Player`, `Enemy`, `NPC`, and `Merchant`.
+2. **Player**:
+    - Properties: `Name` (string), `Health` (int), and `Level` (int).
+    - Method: `Attack` that takes an enemy name and deals damage.
+3. **Enemy**:
+    - Properties: `Type` (string), `Health` (int), and `Damage` (int).
+    - Method: `TakeDamage` that reduces health and displays the remaining health.
+4. **NPC**:
+    - Properties: `Name` (string) and `Dialogue` (string).
+    - Method: `Speak` that prints the dialogue.
+5. **Merchant**:
+    - Properties: `Name` (string) and `Inventory` (list of items).
+    - Method: `Trade` that displays available items in inventory.
 
 #### Expected Outcome
 
-The player should experience rounds of combat, choosing actions, attacking enemies, and earning experience. The game ends when the player’s health reaches zero. Example output:
+The program should allow instantiation of each class, demonstrating various actions like `Attack`, `TakeDamage`, `Speak`, and `Trade`. Example output:
 ```
-Welcome, brave adventurer! Enter your name:
-> Arin
+Arin attacks Goblin and deals 20 damage.
+Goblin takes 20 damage. Remaining health: 30
+NPC says: Welcome to our village!
+Merchant's inventory: Sword, Shield, Potion
+```
+
+#### C# Features Used
+
+- **Classes and Properties**: Encapsulate data and behaviors in distinct classes with unique properties.
+- **Methods**: Provide specific actions relevant to each class.
+
+# 9. Kata 10 - Extracting Interfaces to Reduce Code Duplication
+
+#### Requirements
+
+1. Identify similarities among `Player`, `Enemy`, `NPC`, and `Merchant` from Kata 9.
+2. Create interfaces for common behaviors:
+3. Refactor classes to implement interfaces and demonstrate polymorphic behavior by calling `Speak` and `TakeDamage` through the interface.
+
+#### Expected Outcome
+
+The program should demonstrate consistent behavior across classes by invoking methods through interfaces. Example output:
+```
+Arin attacks Goblin and deals 20 damage.
+Goblin takes 20 damage. Remaining health: 30
+NPC says: Welcome to our village!
+Merchant says: Ready to trade!
+```
+#### C# Features Used
+
+- **Interfaces**: Define a contract for behaviors shared across different classes.
+- **Polymorphism**: Allows calling shared methods like `Speak` or `TakeDamage` on different classes through interfaces.
+
+# 10. Exam Kata - Text-Based Dungeon Crawler
+
+#### Requirements
+
+1. **Identify Shared Behaviors and Create Interfaces**:
+    
+    - Consider common actions for different character types (e.g., speaking, trading, and combat).
+    - Design interfaces to represent these shared behaviors so that multiple classes can implement them based on relevant actions.
+2. **Implement the Character Classes with Relevant Interfaces**:
+    
+    - **Player**: Represents the player with properties related to identity, health, level, and experience.
+        - Implements combat methods like `Attack` and `TakeDamage` as well as unique methods like `Heal` and `GainExperience`.
+    - **Enemy**: Represents hostile characters with properties like type, health, and damage.
+        - Implements combat methods like `TakeDamage` and possibly a unique attack style if desired.
+    - **NPC**: Represents non-combat characters who provide dialogue.
+        - Implements a speaking method to interact with the player.
+    - **Merchant**: Represents characters who offer trade options.
+        - Implements both speaking and trading methods, allowing players to browse available items and purchase them.
+3. **Game Logic in the `Game` Class**:
+    
+    - **Game Setup**:
+        - Initialize the player based on user input.
+        - Randomly spawn encounters with either enemies, NPCs, or merchants.
+    - **Game Loop**:
+        - If the player encounters an `Enemy`, engage in combat using `Attack` and `TakeDamage`.
+        - If the player encounters an `NPC`, engage in a dialogue using `Speak`.
+        - If the player encounters a `Merchant`, allow the player to view inventory and purchase items if they have sufficient resources.
+    - **Game Over Condition**:
+        - End the game if the player’s health reaches zero.
+
+### Expected Outcome
+
+The player interacts with various character types, including combat encounters with enemies, conversations with NPCs, and trades with merchants. Here’s an example of the expected flow and output:
+```
+Enter your name: Arin
+Arin says: Ready for battle!
 
 A wild Goblin appears with 30 health and 5 damage!
 
@@ -331,19 +380,31 @@ Choose an action:
 1. Attack
 2. Heal
 > 1
-Arin attacks the Goblin for 10 damage.
-Goblin takes 10 damage. Remaining health: 20
+Arin attacks the Goblin for 20 damage.
+Goblin takes 20 damage. Remaining health: 10
 
 The Goblin attacks Arin for 5 damage.
-Arin’s remaining health: 45
+Arin takes 5 damage. Health left: 45
 
 Choose an action:
 1. Attack
 2. Heal
-> 2
-Arin heals for 15 health. Current health: 60
+> 1
+Arin attacks the Goblin for 20 damage.
+Goblin is defeated!
+
+Arin gains 30 experience points.
+
 ...
-Congratulations! Arin leveled up to Level 2.
+
+You encounter a Villager.
+Villager says: Welcome to our village!
+
+...
+
+You meet a Merchant.
+Merchant says: Take a look at my wares.
+Available items: Sword, Shield, Potion
 ```
 
 #### C#/.NET Features Used

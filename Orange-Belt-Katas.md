@@ -6,14 +6,15 @@ Create two different characters, Warrior and Healer, _without using inheritance_
 #### Prioritize Actions Based on Health
 Characters with health below 50 should attack first.
 A designated healer character should prioritize healing the character with the lowest health.
-#### Assign Special Actions with Lambdas
-The healer’s Action should call lambdas for finding and healing the character with the lowest health, while non-healer characters can perform attack actions.
+
+#### Assign Primary Actions with Lambdas
+The healer’s Action should call lambdas for finding and healing the character with the lowest health, while warrior characters can perform attack actions.
+
 #### Invoke Actions Dynamically
 Use each lambda function to dynamically call specific actions based on the character's role and health status.
 
 ### Expected Outcome
-Students should:
-- Understand how lambdas can encapsulate code blocks (like loops) and be passed as parameters to perform specific tasks.
+The student should:
 - Use Actions to encapsulate unique character abilities, simulating polymorphism.
 - Dynamically execute lambdas based on criteria such as character health and role, illustrating how lambdas can help create flexible and reusable code.
 
@@ -39,9 +40,51 @@ Cara charges with a fierce attack!
 ```
 
 ### C# and .NET Features
-- Lambdas for Encapsulating Logic: Use lambdas to wrap loops and other logic, showing how lambdas can encapsulate and pass code blocks for filtering and processing characters based on conditions like health or role.
-- Actions for Role-Based Special Actions: Assign a unique Action to each character’s SpecialAction property. This Action holds a lambda representing the character’s unique ability (e.g., healer vs. attacker), showcasing how lambdas provide lightweight flexibility in assigning custom behaviors.
-- Dynamic Execution of Lambdas: Execute lambdas within FilterAndPerformActions to trigger different behaviors based on each character's current state, demonstrating how lambdas offer flexible, in-line behavior without additional methods.
-- Encapsulate Loops as Lambdas: Encapsulate loops within lambdas that filter and sort characters based on specific criteria. Use lambdas to dynamically determine which characters need to take action based on their health and role.
+#### 1. Lambda Expressions
+Lambda expressions are concise, inline functions that can be used to define and pass logic without creating a separate method. They’re useful for simple tasks like filtering, sorting, and small behavior customization. In this kata, lambdas are used to encapsulate logic within actions and to create flexible, reusable code blocks that handle actions like filtering characters based on health and prioritizing actions for certain characters.
+Example:
+```c#
+character => character.Health < 50
+```
+This lambda expression checks if a character's health is below 50, serving as an inline function for filtering or sorting lists based on health.
+
+#### 2. Actions
+An Action is a delegate type in .NET that represents a method with no return value. Action can accept zero or more parameters, making it versatile for scenarios where you want to pass in or execute small, reusable methods. In this kata, Actions are assigned to characters as behaviors (like attack or heal), allowing each character to have its unique behavior defined inline with a lambda.
+
+Example:
+```c#
+Action<Character> attackAction = character => Console.WriteLine($"{character.Name} is attacking first due to low health!");
+```
+
+Here, attackAction is an Action that takes a Character parameter and executes inline behavior based on that character’s health.
+
+#### 3. Encapsulating Logic in Lambdas and Passing as Parameters
+By encapsulating code blocks (like foreach loops) in lambdas, we create flexible functions that can be reused and passed as parameters. This technique keeps the logic modular and allows for dynamic execution based on the character’s state or role without creating additional methods. This approach demonstrates how lambdas can act as small, flexible code units that are reusable across various parts of a program.
+
+Example:
+```c#
+Action<List<Character>> lowHealthAttackers = chars =>
+{
+    foreach (var character in chars)
+    {
+        if (character.Health < 50)
+        {
+            attackAction(character);
+        }
+    }
+};
+```
+
+This lambda encapsulates a foreach loop that finds characters with health below 50 and triggers an attackAction for each one, illustrating how lambdas simplify code reuse.
+
+#### 4. PrimaryAction Property
+By using an Action property within the Character class, we enable characters to perform unique, role-based abilities without needing complex class hierarchies. This property allows each character to have a custom action (like healing or attacking) that is defined by a lambda. The flexibility of PrimaryAction shows how Actions can add lightweight, in-line customization without additional subclasses or methods.
+
+Example:
+```c#
+character.PrimaryAction = () => Console.WriteLine($"{character.Name} performs a powerful healing spell!");
+```
+
+Here, PrimaryAction is assigned a lambda representing a healing action, enabling polymorphic behavior without inheritance.
 
 

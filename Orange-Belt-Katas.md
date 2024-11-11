@@ -1,7 +1,7 @@
 ## Kata 1: Lambdas and Actions in Practice (Revised)
 ### Requirements
 #### Character creation
-Create two different characters, Warrior and Healer, without using inheritance. Instead, each character should have a PrimaryAction property (an Action) that holds a lambda representing a unique ability based on their role (e.g., attack for warriors and heal for healers).
+Create two different characters, Warrior and Healer, _without using inheritance_. Instead, each character should have a PrimaryAction property (an Action) that holds a lambda representing a unique ability based on their role (e.g., attack for warriors and heal for healers).
 
 #### Prioritize Actions Based on Health
 Characters with health below 50 should attack first.

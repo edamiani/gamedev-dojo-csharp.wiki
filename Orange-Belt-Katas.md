@@ -1,5 +1,5 @@
 ## Kata 1: Lambdas and Actions in Practice (Revised)
-Requirements
+### Requirements
 Encapsulate Loops as Lambdas: Encapsulate loops within lambdas that filter and sort characters based on specific criteria. Use lambdas to dynamically determine which characters need to take action based on their health and role.
 
 Prioritize Actions Based on Health:

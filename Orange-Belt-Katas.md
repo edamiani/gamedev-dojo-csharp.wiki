@@ -119,3 +119,128 @@ character.PrimaryAction = () => Console.WriteLine($"{character.Name} performs a 
 Here, PrimaryAction is assigned a lambda representing a healing action, enabling polymorphic behavior without inheritance.
 
 
+
+Kata 2: Delegates and Events in Practice
+Level 1 (Striped Yellow Belt)
+Goal: Introduce basic C# features, specifically delegates and events, without applying SOLID principles.
+
+Requirements
+Character Creation:
+
+Create a Character class with properties for Name and Health.
+Implement a simple delegate called CharacterAction that represents a basic character action, like Attack.
+Define an event in the Character class called HealthChanged that triggers when the character's health changes.
+Implement Basic Actions:
+
+Create a method Attack that reduces the health of a target character.
+The Attack method should use the CharacterAction delegate to perform the action.
+When a character is attacked, the HealthChanged event should be triggered.
+Event Subscription:
+
+In your Program or GameManager class, create two characters and subscribe to their HealthChanged events.
+When the event is triggered, display a message indicating the character's new health.
+Expected Skill Outcome
+Learn to define and use delegates to represent methods.
+Understand how to declare and trigger events within a class.
+Practice subscribing to events and handling them to respond to changes in object state.
+Level 2 (Orange Belt)
+Goal: Build on Level 1 by applying Interface Segregation Principle (ISP) and Dependency Inversion Principle (DIP) for a more modular, maintainable design that follows SOLID principles.
+
+Requirements
+Refined Action Implementation with ISP:
+
+Create interfaces for different character actions, such as IAttack, IHeal, each with a method representing the action.
+Implement these interfaces in appropriate classes or roles (e.g., Warrior implements IAttack, Healer implements IHeal).
+Encapsulate Events Using DIP:
+
+Create a GameEventManager class that manages event subscriptions and notifications.
+Characters should not directly handle event subscriptions; instead, they should depend on abstractions provided by interfaces.
+Use delegates and events to notify the GameEventManager of actions like Attack, Heal, or SpecialActionPerformed.
+Dynamic Event Handling:
+
+The GameEventManager should handle events and provide appropriate responses, such as updating the game state or triggering other actions.
+Implement additional events, such as OnSpecialActionPerformed, to demonstrate how events can coordinate complex interactions.
+Expected Skill Outcome
+See how ISP and DIP improve modularity by separating interfaces and reducing dependencies.
+Understand how to use delegates and events in conjunction with SOLID principles to create a flexible, maintainable event-driven system.
+Learn to manage event subscriptions and notifications through a centralized manager, enhancing decoupling.
+Example Console Output
+```
+Arin attacks Dalia for 10 damage.
+[Event] Dalia's health changed to 90.
+
+Dalia heals herself for 15 health.
+[Event] Dalia's health changed to 105.
+
+Arin performs a special action!
+[Event] Arin's special action was performed.
+```
+
+C# and .NET Features
+1. Delegates
+
+Delegates are type-safe function pointers that define the signature of methods that can be referenced. They allow methods to be passed as parameters and can be used to define callback methods.
+
+Example:
+```c#
+public delegate void CharacterAction(Character target, int amount);
+```
+
+In this kata, the CharacterAction delegate represents actions that characters can perform on targets, such as attacking or healing.
+
+2. Events
+
+Events provide a way for a class to notify other classes or objects when something of interest occurs. They are based on delegates and can be subscribed to by multiple handlers.
+
+Example:
+```c#
+public event Action<int> HealthChanged;
+```
+
+Here, HealthChanged is an event that gets triggered whenever a character's health changes. The event passes the new health value to subscribers.
+
+3. Event Subscription and Handling
+
+Subscribing to events allows objects to respond when the event is triggered. Event handlers are methods that match the delegate signature of the event.
+
+Example:
+
+```c#
+character.HealthChanged += OnHealthChanged;
+
+void OnHealthChanged(int newHealth)
+{
+    Console.WriteLine($"[Event] Character's health changed to {newHealth}.");
+}
+```
+
+This code subscribes the OnHealthChanged method to the HealthChanged event of a character.
+
+4. Interfaces
+
+Interfaces define contracts that classes can implement. They help achieve ISP by ensuring classes only implement methods relevant to them.
+
+Example:
+```c#
+public interface IAttack
+{
+    void Attack(Character target);
+}
+```
+
+Classes like Warrior can implement IAttack to define attack behavior.
+
+5. Dependency Inversion Principle (DIP)
+
+DIP suggests that high-level modules should not depend on low-level modules but on abstractions. By using interfaces and a GameEventManager, we decouple classes and promote a more flexible architecture.
+
+Applying SOLID Principles in Level 2
+
+Interface Segregation Principle (ISP):
+
+By creating specific interfaces like IAttack and IHeal, we ensure classes only implement methods they need.
+This reduces the burden on classes to implement unnecessary methods, making the system more modular.
+Dependency Inversion Principle (DIP):
+
+Characters depend on abstractions (interfaces and events) rather than concrete implementations.
+The GameEventManager handles event management, allowing characters to be unaware of who receives the event notifications.

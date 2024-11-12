@@ -18,7 +18,7 @@ Invoke Actions Dynamically:
 
 - Use each lambda to dynamically call specific actions based on character role and health status.
 
-Expected Skill Outcome:
+**Expected Skill Outcome**
 
 - Learn to use Actions and lambdas to encapsulate unique abilities, simulating polymorphism without inheritance.
 - Execute lambdas based on criteria such as character health and role, illustrating how lambdas create flexible and reusable code.
@@ -41,7 +41,7 @@ Dynamic Action Execution:
 
 - Dynamically execute the lambda in PrimaryAction, prioritizing actions based on health and role.
 
-Expected Skill Outcome
+**Expected Skill Outcome**
 
 - See how SRP and OCP improve modularity and maintainability by splitting character behaviors into focused role classes.
 - Extend code functionality (e.g., adding new character roles) without modifying existing code, showcasing the power of OCP in real-world applications.

@@ -244,14 +244,3 @@ Classes like Warrior can implement IAttack to define attack behavior.
 **5. Dependency Inversion Principle (DIP)**
 
 DIP suggests that high-level modules should not depend on low-level modules but on abstractions. By using interfaces and a GameEventManager, we decouple classes and promote a more flexible architecture.
-
-**Applying SOLID Principles in Level 2**
-
-Interface Segregation Principle (ISP):
-
-By creating specific interfaces like IAttack and IHeal, we ensure classes only implement methods they need.
-This reduces the burden on classes to implement unnecessary methods, making the system more modular.
-Dependency Inversion Principle (DIP):
-
-Characters depend on abstractions (interfaces and events) rather than concrete implementations.
-The GameEventManager handles event management, allowing characters to be unaware of who receives the event notifications.

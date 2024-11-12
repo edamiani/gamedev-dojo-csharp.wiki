@@ -1,22 +1,41 @@
 ## Kata 1: Lambdas and Actions in Practice
-### Requirements
-#### Character creation
-Create two different characters, Warrior and Healer, _without using inheritance_. Instead, each character should have a PrimaryAction property (an Action) that holds a lambda representing a unique ability based on their role (e.g., attack for warriors and heal for healers).
+Level 1 (Striped Yellow Belt)
+Goal: Focus on introducing basic C# features, specifically Actions and lambdas, without applying SOLID principles.
 
-#### Prioritize Actions Based on Health
+Requirements
+Character Creation:
+
+Create two characters, Warrior and Healer, without using inheritance.
+Each character should have a PrimaryAction property, an Action that holds a lambda representing a role-specific ability (e.g., attack for Warrior, heal for Healer).
+Prioritize Actions Based on Health:
+
 Characters with health below 50 should attack first.
-A designated healer character should prioritize healing the character with the lowest health.
+The healer character should prioritize healing the character with the lowest health.
+Invoke Actions Dynamically:
 
-#### Assign Primary Actions with Lambdas
-The healer’s Action should call lambdas for finding and healing the character with the lowest health, while warrior characters can perform attack actions.
+Use each lambda to dynamically call specific actions based on character role and health status.
+Expected Skill Outcome
+- Learn to use Actions and lambdas to encapsulate unique abilities, simulating polymorphism without inheritance.
+- Execute lambdas based on criteria such as character health and role, illustrating how lambdas create flexible and reusable code.
 
-#### Invoke Actions Dynamically
-Use each lambda function to dynamically call specific actions based on the character's role and health status.
+Level 2 (Orange Belt)
+Goal: Build on Level 1 by applying SRP and OCP for a more modular, maintainable design that follows SOLID principles.
 
-### Expected Outcome
-The student should:
-- Use Actions to encapsulate unique character abilities, simulating polymorphism.
-- Dynamically execute lambdas based on criteria such as character health and role, illustrating how lambdas can help create flexible and reusable code.
+Requirements
+Refined Character Creation with SRP:
+
+Maintain Warrior and Healer characters, but separate each action into its own CharacterRole class (e.g., WarriorRole, HealerRole) that contains specific behavior properties, following SRP.
+Encapsulate and Extend Actions Using OCP:
+
+Create specific Action properties within CharacterRole classes (e.g., AttackAction in WarriorRole and HealAction in HealerRole).
+HealerRole should contain a method or lambda to find and heal the character with the lowest health.
+Design the PrimaryAction as an Action that the character can perform independently based on health criteria, allowing new character roles to be added without modifying existing code.
+Dynamic Action Execution:
+
+Dynamically execute the lambda in PrimaryAction, prioritizing actions based on health and role.
+Expected Skill Outcome
+- See how SRP and OCP improve modularity and maintainability by splitting character behaviors into focused role classes.
+- Extend code functionality (e.g., adding new character roles) without modifying existing code, showcasing the power of OCP in real-world applications.
 
 ### Example Console Output
 ```

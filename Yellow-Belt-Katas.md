@@ -221,7 +221,7 @@ Damage: 10
         - `Level` (int): The player’s level.
         - `Experience` (int): The player’s experience points.
     - **Methods**:
-        - `Attack(int damage)`: A method that reduces an enemy’s health by a specified damage amount (you can display a message to simulate the attack).
+        - `Attack(int damage)`: A method that reduces an enemy’s health by a specified damage amount.
         - `GainExperience(int exp)`: A method that increases the player’s experience by a specified amount and displays a message.
 2. Define an `Enemy` class with the following properties and methods:
     - **Properties**:

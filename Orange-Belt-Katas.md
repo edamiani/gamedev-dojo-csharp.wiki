@@ -1,5 +1,5 @@
 ## Kata 1: Lambdas and Actions in Practice
-Level 1 (Striped Yellow Belt)
+### Level 1 (Striped Yellow Belt)
 Goal: Focus on introducing basic C# features, specifically Actions and lambdas, without applying SOLID principles.
 
 Requirements
@@ -18,10 +18,10 @@ Expected Skill Outcome
 - Learn to use Actions and lambdas to encapsulate unique abilities, simulating polymorphism without inheritance.
 - Execute lambdas based on criteria such as character health and role, illustrating how lambdas create flexible and reusable code.
 
-Level 2 (Orange Belt)
+### Level 2 (Orange Belt)
 Goal: Build on Level 1 by applying SRP and OCP for a more modular, maintainable design that follows SOLID principles.
 
-Requirements
+### Requirements
 Refined Character Creation with SRP:
 
 Maintain Warrior and Healer characters, but separate each action into its own CharacterRole class (e.g., WarriorRole, HealerRole) that contains specific behavior properties, following SRP.

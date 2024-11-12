@@ -2,7 +2,8 @@
 ### Level 1 (Striped Yellow Belt)
 Goal: Focus on introducing basic C# features, specifically Actions and lambdas, without applying SOLID principles.
 
-Requirements
+**Requirements**
+
 Character Creation:
 
 Create two characters, Warrior and Healer, without using inheritance.

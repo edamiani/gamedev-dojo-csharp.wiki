@@ -244,3 +244,112 @@ Classes like Warrior can implement IAttack to define attack behavior.
 **5. Dependency Inversion Principle (DIP)**
 
 DIP suggests that high-level modules should not depend on low-level modules but on abstractions. By using interfaces and a GameEventManager, we decouple classes and promote a more flexible architecture.
+
+
+
+## Kata 3 - Introduction to Templates (Generics)
+### **Level 1 (Striped Yellow Belt)**
+
+**Goal**: Introduce basic C# features, specifically **generics (templates)**, without applying SOLID principles.
+
+#### **Requirements**
+
+**Create a Generic Ability Container**:
+
+- Design a simple generic class called `AbilityContainer<T>` that can store abilities of different types.
+- Implement methods to **add**, **remove**, and **retrieve** abilities from the container.
+- Use **generics** to ensure type safety while allowing flexibility in the types of abilities stored.
+
+**Ability Implementation**:
+
+- Define a base `IAbility` interface with properties like `Name` and `Effect` (both can be strings).
+- Create at least two different ability classes inheriting from `IAbility`, such as `AttackAbility` and `HealAbility`.
+- Instantiate abilities and add them to the `AbilityContainer<T>`.
+
+**Display Abilities**:
+
+- Implement a method to display all abilities stored in the container, showing their names and effects.
+
+#### **Expected Skill Outcome**
+
+- Understand the basics of **generics** and how to define a simple generic class.
+- Learn how generics provide **type safety** while allowing flexibility in the types of objects stored.
+- Gain experience in adding, removing, and retrieving items from a generic container.
+
+---
+
+### **Level 2 (Orange Belt)**
+
+**Goal**: Build on Level 1 by applying **Single Responsibility Principle (SRP)**, **Open/Closed Principle (OCP)**, and **Dependency Inversion Principle (DIP)** for a more modular, maintainable design that follows SOLID principles.
+
+#### **Requirements**
+
+**Refined Ability Container with SRP**:
+
+- Ensure that `AbilityContainer<T>` has a single responsibility: managing the storage of abilities.
+- Separate the ability execution logic from the container by creating an `IAbilityExecutor` interface.
+
+**Extendability with OCP**:
+
+- Design the system so that new types of abilities can be added without modifying existing code.
+- Use inheritance and interfaces to allow for new abilities (e.g., `BuffAbility`, `DebuffAbility`) to be integrated seamlessly.
+
+**Dependency Inversion with DIP**:
+
+- Depend on abstractions rather than concrete implementations.
+- The `AbilityContainer<T>` should work with any type that implements an `IAbility` interface.
+- Use generics to decouple the container from specific ability implementations.
+
+**Implement Ability Execution**:
+
+- Create an `IAbility` interface with a method `Execute(Character target)`.
+- Implement the `Execute` method in each ability class, defining specific behaviors.
+- Use an `AbilityManager` class to manage the execution of abilities, adhering to DIP by depending on the `IAbility` interface.
+
+#### **Expected Skill Outcome**
+
+- See how **SRP**, **OCP**, and **DIP** improve modularity and maintainability by structuring the code around interfaces and abstractions.
+- Understand how to use **generics** to create flexible, type-safe containers that can work with a variety of types.
+- Learn to design systems that are open to extension but closed to modification, allowing for easy integration of new features.
+
+### Example Console Output
+```
+Adding abilities to the container...
+- Added Attack: Slash Attack (Effect: Deals 15 damage)
+- Added Heal: Healing Light (Effect: Restores 20 health)
+
+Executing abilities...
+- Using Slash Attack on Enemy. Enemy health is now 85.
+- Using Healing Light on Ally. Ally health is now 120.
+
+Listing all abilities in the container:
+- Slash Attack (Effect: Deals 15 damage)
+- Healing Light (Effect: Restores 20 health)
+```
+
+### **C# and .NET Features**
+
+**1. Generics (Templates)**
+
+Generics allow you to define classes, interfaces, and methods with placeholders for the type of data they store or use. This provides **type safety** without committing to actual data types in advance.
+
+**Example**:
+```c#
+public class AbilityContainer<T>
+{
+    private List<T> abilities = new List<T>();
+
+    public void AddAbility(T ability)
+    {
+        abilities.Add(ability);
+    }
+
+    public IEnumerable<T> GetAbilities()
+    {
+        return abilities;
+    }
+}
+```
+
+In this example, `AbilityContainer<T>` can store any type specified when an instance is created, ensuring type safety while maintaining flexibility.
+

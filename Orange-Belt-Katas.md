@@ -250,9 +250,9 @@ DIP suggests that high-level modules should not depend on low-level modules but 
 ## Kata 3 - Introduction to Templates (Generics)
 ### **Level 1 (Striped Yellow Belt)**
 
-**Goal**: Introduce basic C# features, specifically **generics (templates)**, without applying SOLID principles.
+**Goal**: Introduce **generics (templates)**, without applying SOLID principles.
 
-#### **Requirements**
+**Requirements**
 
 **Create a Generic Ability Container**:
 
@@ -270,7 +270,7 @@ DIP suggests that high-level modules should not depend on low-level modules but 
 
 - Implement a method to display all abilities stored in the container, showing their names and effects.
 
-#### **Expected Skill Outcome**
+**Expected Skill Outcome**
 
 - Understand the basics of **generics** and how to define a simple generic class.
 - Learn how generics provide **type safety** while allowing flexibility in the types of objects stored.
@@ -282,7 +282,7 @@ DIP suggests that high-level modules should not depend on low-level modules but 
 
 **Goal**: Build on Level 1 by applying **Single Responsibility Principle (SRP)**, **Open/Closed Principle (OCP)**, and **Dependency Inversion Principle (DIP)** for a more modular, maintainable design that follows SOLID principles.
 
-#### **Requirements**
+**Requirements**
 
 **Refined Ability Container with SRP**:
 
@@ -306,7 +306,7 @@ DIP suggests that high-level modules should not depend on low-level modules but 
 - Implement the `Execute` method in each ability class, defining specific behaviors.
 - Use an `AbilityManager` class to manage the execution of abilities, adhering to DIP by depending on the `IAbility` interface.
 
-#### **Expected Skill Outcome**
+**Expected Skill Outcome**
 
 - See how **SRP**, **OCP**, and **DIP** improve modularity and maintainability by structuring the code around interfaces and abstractions.
 - Understand how to use **generics** to create flexible, type-safe containers that can work with a variety of types.

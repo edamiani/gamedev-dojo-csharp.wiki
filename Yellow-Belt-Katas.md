@@ -220,14 +220,14 @@ Damage: 10
         - `Health` (int): The player’s health points.
         - `Level` (int): The player’s level.
         - `Experience` (int): The player’s experience points.
+        - `Damage` (int): The enemy’s attack damage.
     - **Methods**:
-        - `Attack(int damage)`: A method that reduces an enemy’s health by a specified damage amount.
+        - `Attack(int damage)`: A method that deals damage to the enemy.
         - `GainExperience(int exp)`: A method that increases the player’s experience by a specified amount and displays a message.
 2. Define an `Enemy` class with the following properties and methods:
     - **Properties**:
         - `Type` (string): The type of enemy (e.g., "Orc").
         - `Health` (int): The enemy’s health points.
-        - `Damage` (int): The enemy’s attack damage.
     - **Methods**:
         - `TakeDamage(int damage)`: A method that reduces the enemy’s health by a specified damage amount and displays a message if the enemy is defeated (i.e., `Health <= 0`).
 3. In the `Main` method:

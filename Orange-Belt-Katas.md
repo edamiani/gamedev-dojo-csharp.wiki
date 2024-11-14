@@ -77,6 +77,16 @@ character => character.Health < 50
 ```
 This lambda expression checks if a character's health is below 50, serving as an inline function for filtering or sorting lists based on health.
 
+You can also declare a statement lambda:
+```c#
+(character) => 
+{
+   return character.Health < 50;
+}
+```
+
+[Lambda Expressions - Microsoft Learn](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/lambda-expressions)
+
 **2. Actions**
 
 An Action is a delegate type in .NET that represents a method with no return value. Action can accept zero or more parameters, making it versatile for scenarios where you want to pass in or execute small, reusable methods. In this kata, Actions are assigned to characters as behaviors (like attack or heal), allowing each character to have its unique behavior defined inline with a lambda.

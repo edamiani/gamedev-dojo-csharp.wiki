@@ -77,9 +77,17 @@ character => character.Health < 50
 ```
 This lambda expression checks if a character's health is below 50, serving as an inline function for filtering or sorting lists based on health.
 
-You can also declare a statement lambda:
+You can also declare a statement lambda (i.e., a lambda that accepts a series of statements inside curly bracers):
 ```c#
-(character) => {
+// Equivalent to Action<Character, int>.
+// An Action accepts parameters but has no return type.
+(target, damage) => {
+   Console.WriteLine($"{target.Name} suffered {damage} damage.");
+}
+
+// Equivalent to Func<Character, bool>.
+// In a Func, the last parameter is always the return type.
+(target) => {
    return character.Health < 50;
 }
 ```

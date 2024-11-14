@@ -79,8 +79,7 @@ This lambda expression checks if a character's health is below 50, serving as an
 
 You can also declare a statement lambda:
 ```c#
-(character) => 
-{
+(character) => {
    return character.Health < 50;
 }
 ```

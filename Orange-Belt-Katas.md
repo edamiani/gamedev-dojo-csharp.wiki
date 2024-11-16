@@ -373,13 +373,11 @@ In this example, `AbilityContainer<T>` can store any type specified when an inst
 
 ## Kata 4 - Applying the Liskov Substitution Principle (LSP)
 
-### **Description**
-
 **Goal**: Understand and apply the **Liskov Substitution Principle (LSP)** by designing class hierarchies where derived classes can be substituted for their base classes without altering the correctness of the program.
 
----
+### Description
 
-### **Requirements**
+#### Requirements
 - Create a base class `Character` with a `PrimaryAction` method that will be overridden by derived classes.
 - Add two methods to the `Character` class: `CalculateDamage()` and `UseMagic`, as explained in the next section.
 - Create three derived classes: `Warrior`, `Mage`, and `Healer` with methods `Attack`, `CastSpell`, and `Heal`, respectively. The `PrimaryAction` of each class should reflect/reference their correct behavior (i.e., attack, heal, cast spell) -- it's up to you to decide which language features will be used to achieve this goal.
@@ -420,7 +418,7 @@ In this example, `AbilityContainer<T>` can store any type specified when an inst
 - Maintain the contracts specified in the base class methods without strengthening preconditions or weakening postconditions.
 - If a derived class cannot fully adhere to the base class contract, reconsider the class hierarchy to avoid violating LSP.
 
-### **Example Console Output**
+#### Example Console Output
 ```
 Arin's health: 100
 Bran's health: 75

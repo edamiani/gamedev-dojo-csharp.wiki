@@ -434,3 +434,47 @@ Arin's health: 100.
 Cara casts a fireball on Goblin, doing 60+12 (72) damage!
 Goblin's health: 58.
 ```
+
+### About the Liskov Substitution Principle (LSP)
+
+**Definition**:
+
+The Liskov Substitution Principle is the 'L' in the SOLID principles of object-oriented programming. It states:
+
+> **"Objects of a superclass should be replaceable with objects of its subclasses without breaking the application."**
+
+**Basic Ideas Behind LSP**:
+
+- **Behavioral Substitutability**: Derived classes must be substitutable for their base classes. This means that the derived class should behave in a way that does not violate the expectations set by the base class.
+    
+- **Contracts and Invariants**:
+    
+    - **Preconditions**: Conditions that must be true before a method is executed.
+    - **Postconditions**: Conditions that must be true after a method has executed.
+    - **Invariants**: Conditions that must always be true for an object.
+- **Method Signature Compatibility**:
+    
+    - Overridden methods must have the same signatures as the base class methods.
+    - Return types and parameter types must match exactly in C#.
+- **No Strengthening of Preconditions**:
+    
+    - Derived classes should not impose stricter requirements on input parameters than the base class specifies.
+- **No Weakening of Postconditions**:
+    
+    - Derived classes should not provide less guarantee on the method's outcome than the base class.
+
+**Important Takeaways**:
+
+- **Adhering to Contracts**: When overriding methods, derived classes must honor the contracts defined in the base class methods.
+    
+- **Avoiding Unexpected Exceptions (not relevant for this kata)**: Overridden methods should not introduce new exceptions not specified by the base class, as this can lead to runtime errors when substituting derived classes.
+    
+- **Ensuring Method Signature Consistency**: Method signatures must match exactly to ensure substitutability and prevent compile-time errors.
+    
+- **Designing for Flexibility**: By adhering to LSP, you create flexible and maintainable code where components can be extended without modifying existing code.
+    
+- **Recognizing LSP Violations**:
+    
+    - **Strengthening Preconditions**: Imposing stricter input conditions in derived classes.
+    - **Weakening Postconditions**: Providing weaker guarantees on outputs or side effects.
+    - **Throwing New Exceptions**: Introducing exceptions not present in the base class methods.

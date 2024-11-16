@@ -370,3 +370,52 @@ public class AbilityContainer<T>
 
 In this example, `AbilityContainer<T>` can store any type specified when an instance is created, ensuring type safety while maintaining flexibility.
 
+
+## Kata 4 - Applying the Liskov Substitution Principle (LSP)
+
+### **Description**
+
+**Goal**: Understand and apply the **Liskov Substitution Principle (LSP)** by designing class hierarchies where derived classes can be substituted for their base classes without altering the correctness of the program.
+
+---
+
+### **Requirements**
+- Create a base class `Character` with a `PrimaryAction` method that will be overridden by derived classes.
+- Add two methods to the `Character` class: `CalculateDamage()` and `UseMagic`, as explained in the next section.
+- Create three derived classes: `Warrior`, `Mage`, and `Healer` with methods `Attack`, `CastSpell`, and `Heal`, respectively. The `PrimaryAction` of each class should reflect/reference their correct behavior (i.e., attack, heal, cast spell) -- it's up to you to decide which language features will be used to achieve this goal.
+- The Derived classes should abide to the contract (preconditions and/or postconditions) set by `CalculateDamage()` and `UseMagic()` in the `Character` class.
+
+**1. Character Class Hierarchy with Contracts**
+
+- **Base Class `Character`**:
+    - **Properties**:
+        - `Name`: The character's name.
+        - `Strength`: Represents the character's strength attribute.
+        - `Health`: The character's health points.
+        - `Mana`: The character's mana points.
+    - **Methods**:
+        - `CalculateDamage(): Virtual method that calculates the damage the character can inflict.
+            - **Contract**: Must return a non-negative integer representing the damage amount.
+        - `UseMagic()`: Virtual method for using magic by consuming mana.
+            - **Contract**: Accepts a `manaCost` parameter that must be between `0` and the character's current mana.
+- **Derived Classes**:
+    - **Warrior**:
+        - Overrides `CalculateDamage()` to add a damage bonus.
+        - Adheres to the base class contracts.
+    - **Healer**:
+        - Overrides `CalculateDamage()` to reflect lower damage output.
+        - Overrides `UseMagic(int manaCost)` to heal allies.
+        - Ensures adherence to base class contracts by accepting any valid `manaCost` within the specified range.
+    - **Mage**:
+        - Overrides `CalculateDamage()` to add a damage bonus based on how much mana is used.
+        - Overrides `UseMagic(int manaCost)` to perform spells.
+        - Ensures adherence to base class contracts by accepting any valid `manaCost` within the specified range.
+
+**2. Demonstrate LSP Compliance**
+- Show that derived class instances (`Warrior`, `Healer`, `Mage`) can be used in place of `Character` without causing errors or unexpected behavior.
+- Ensure that the behaviors of the derived classes meet the expectations set by the base class.
+
+**3. Avoid LSP Violations**
+- Ensure that method signatures in derived classes match exactly with those in the base class.
+- Maintain the contracts specified in the base class methods without strengthening preconditions or weakening postconditions.
+- If a derived class cannot fully adhere to the base class contract, reconsider the class hierarchy to avoid violating LSP.

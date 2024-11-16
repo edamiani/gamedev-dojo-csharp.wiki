@@ -426,6 +426,7 @@ Arin's health: 100
 Bran's health: 75
 Cara's health: 50
 Goblin's health: 150
+
 Arin attacks Goblin with his mighty sword, doing 20 damage!
 Goblin's health: 130.
 Goblin swings his mace over Arin, doing 25 damage!

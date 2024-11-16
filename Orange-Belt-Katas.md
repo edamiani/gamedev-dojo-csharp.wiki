@@ -419,3 +419,19 @@ In this example, `AbilityContainer<T>` can store any type specified when an inst
 - Ensure that method signatures in derived classes match exactly with those in the base class.
 - Maintain the contracts specified in the base class methods without strengthening preconditions or weakening postconditions.
 - If a derived class cannot fully adhere to the base class contract, reconsider the class hierarchy to avoid violating LSP.
+
+### **Example Output**
+```
+Arin's health: 100
+Bran's health: 75
+Cara's health: 50
+Goblin's health: 150
+Arin attacks Goblin with his mighty sword, doing 20 damage!
+Goblin's health: 130.
+Goblin swings his mace over Arin, doing 25 damage!
+Arin's health: 75.
+Bran casts a healing spell on Arin, recovering 50 HP!
+Arin's health: 100.
+Cara casts a fireball on Goblin, doing 60+12 (72) damage!
+Goblin's health: 58.
+```

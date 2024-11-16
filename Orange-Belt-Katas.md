@@ -420,7 +420,7 @@ In this example, `AbilityContainer<T>` can store any type specified when an inst
 - Maintain the contracts specified in the base class methods without strengthening preconditions or weakening postconditions.
 - If a derived class cannot fully adhere to the base class contract, reconsider the class hierarchy to avoid violating LSP.
 
-### **Example Output**
+### **Example Console Output**
 ```
 Arin's health: 100
 Bran's health: 75

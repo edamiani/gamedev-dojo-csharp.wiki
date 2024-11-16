@@ -379,7 +379,7 @@ In this example, `AbilityContainer<T>` can store any type specified when an inst
 
 #### Requirements
 - Create a base class `Character` with a `PrimaryAction` method that will be overridden by derived classes.
-- Add two methods to the `Character` class: `CalculateDamage()` and `UseMagic`, as explained in the next section.
+- Add two methods to the `Character` class: `CalculateDamage()` and `UseMagic()`, as explained in the next section.
 - Create three derived classes: `Warrior`, `Mage`, and `Healer` with methods `Attack`, `CastSpell`, and `Heal`, respectively. The `PrimaryAction` of each class should reflect/reference their correct behavior (i.e., attack, heal, cast spell) -- it's up to you to decide which language features will be used to achieve this goal.
 - The Derived classes should abide to the contract (preconditions and/or postconditions) set by `CalculateDamage()` and `UseMagic()` in the `Character` class.
 

@@ -394,7 +394,7 @@ In this example, `AbilityContainer<T>` can store any type specified when an inst
         - `Health`: The character's health points.
         - `Mana`: The character's mana points.
     - **Methods**:
-        - `CalculateDamage(): Virtual method that calculates the damage the character can inflict.
+        - `CalculateDamage()`: Virtual method that calculates the damage the character can inflict.
             - **Contract**: Must return a non-negative integer representing the damage amount.
         - `UseMagic()`: Virtual method for using magic by consuming mana.
             - **Contract**: Accepts a `manaCost` parameter that must be between `0` and the character's current mana.

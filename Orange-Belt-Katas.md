@@ -560,7 +560,7 @@ This means:
 
 ### Benefits of DI for Testing
 
-#### A. Easier Substitution of Dependencies
+**A. Easier Substitution of Dependencies**
 
 - **Without DI**:
     - Classes instantiate their dependencies directly, leading to tightly coupled code that is difficult to isolate during testing.
@@ -577,7 +577,7 @@ This allows you to test the behavior of `GameManager` independently of the loggi
 
 ---
 
-#### B. Focused Unit Testing
+**B. Focused Unit Testing**
 
 - **Without DI**:
     - Testing a class often involves testing its dependencies as well, leading to complex and unreliable tests.
@@ -588,7 +588,7 @@ This allows you to test the behavior of `GameManager` independently of the loggi
 
 ---
 
-#### C. Reduction of Side Effects
+**C. Reduction of Side Effects**
 
 - **Without DI**:
     - Hardcoded dependencies might perform actions (e.g., writing to a file, querying a database) that introduce side effects during testing.
@@ -599,7 +599,7 @@ This allows you to test the behavior of `GameManager` independently of the loggi
 
 ### Benefits of DI for Modularity
 
-#### A. Decoupling of Components
+**A. Decoupling of Components**
 
 - **Without DI**:
     - Components are tightly coupled, as classes directly instantiate their dependencies.
@@ -611,7 +611,7 @@ This allows you to test the behavior of `GameManager` independently of the loggi
 
 ---
 
-#### B. Improved Reusability
+**B. Improved Reusability**
 
 - **Without DI**:
     - Classes tightly bound to specific implementations are less reusable in different contexts.
@@ -622,7 +622,7 @@ This allows you to test the behavior of `GameManager` independently of the loggi
 
 ---
 
-#### C. Flexible Configuration
+**C. Flexible Configuration**
 
 - **Without DI**:
     - Changing a dependency (e.g., replacing a logging mechanism) requires modifying the dependent class directly.
@@ -633,7 +633,7 @@ This allows you to test the behavior of `GameManager` independently of the loggi
 
 ---
 
-#### D. Encourages Interface-Driven Design
+**D. Encourages Interface-Driven Design**
 
 - **Without DI**:
     - Classes often depend on concrete implementations, limiting flexibility and scalability.

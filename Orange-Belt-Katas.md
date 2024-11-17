@@ -547,7 +547,7 @@ Goblin's health: 58.
 
 ---
 
-### **Dependency Inversion Principle**
+### **About the Dependency Inversion Principle**
 
 The **Dependency Inversion Principle (DIP)** states:
 

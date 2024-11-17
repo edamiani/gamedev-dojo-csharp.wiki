@@ -478,3 +478,166 @@ The Liskov Substitution Principle is the 'L' in the SOLID principles of object-o
     - **Strengthening Preconditions**: Imposing stricter input conditions in derived classes.
     - **Weakening Postconditions**: Providing weaker guarantees on outputs or side effects.
     - **Throwing New Exceptions**: Introducing exceptions not present in the base class methods.
+
+
+
+## Kata 5 - Dependency Inversion Principle (DIP) and Dependency Injection (DI)
+
+### Description
+
+Refactor previous code to inject dependencies rather than instantiate them within classes.
+
+#### Requirements
+
+- **Dependency Injection Basics**:
+    
+    - The `Console` class should be encapsulated into a `Logger` class, which should inherit from `ILogger`. The `Logger` class should be injected (as a reference to `ILogger`) into `Game`  through its constructor.
+    - Inject implementations of interfaces (e.g., `ICharacterRole`, `IAbility`, or any other interface needed to build a character) into classes that depend on them.
+    - Character creation should be centralized in one class (e.g.,  `CharacterManager`) and stored in one or more lists. These lists should be sent to the `Game` class via its constructor. The `CharacterManager` (or similar) class should receive `Logger` (as a reference to `ILogger`) via its constructor. 
+    - If `Game` was further subdivided to improve a better separation of concerns, make sure that these subclasses are instantiated *outside* the `Game` class and sent to it via its constructor.
+    - Ensure that high-level modules (e.g. `Game`, `CharacterManager`, `AbilityManager`) do not depend on low-level modules (e.g. `Console`, `FireballAbility`) but on abstractions (e.g. `ILogger`, `IAbility`).
+
+**Expected Skill Outcome**:
+
+- Learn how Dependency Injection (DI) facilitates adherence to the Dependency Inversion Principle (DIP).
+- Understand the benefits of DI for testing and modularity.
+- Gain practical experience refactoring code to use the concept of DI.
+
+**C# and .NET Features**:
+
+- **Interfaces and Abstraction**: Emphasizing dependency on abstractions.
+- **Constructor Injection**: Providing dependencies via constructors.
+- **Inversion of Control**: Understanding how control is inverted through DI.
+
+#### Expected Console Output
+```
+Arin's health: 100
+Bran's health: 75
+Cara's health: 50
+Goblin's health: 150
+Arin attacks Goblin with his mighty sword, doing 20 damage!
+Goblin's health: 130.
+Goblin swings his mace over Arin, doing 25 damage!
+Arin's health: 75.
+Bran casts a healing spell on Arin, recovering 50 HP!
+Arin's health: 100.
+Cara casts a fireball on Goblin, doing 60+12 (72) damage!
+Goblin's health: 58.
+```
+
+### **What Are High-Level and Low-Level Modules?**
+
+1. **High-Level Modules**:
+    
+    - Represent the **business logic** or core functionality of an application.
+    - Define **what** the system should do.
+    - Tend to be abstract, focusing on orchestration and coordination rather than implementation details.
+    - Examples:
+        - A `GameManager` class responsible for orchestrating game flow.
+        - A `CharacterManager` class handling character interactions.
+2. **Low-Level Modules**:
+    
+    - Represent the **details** or implementation of specific functionalities.
+    - Define **how** the system achieves its goals.
+    - Tend to deal with specific technologies, libraries, or mechanisms.
+    - Examples:
+        - A `FileLogger` class that writes logs to a file.
+        - A `ConsoleLogger` class that outputs logs to the console.
+        - A `DatabaseService` class that interacts with a database.
+
+---
+
+### **Dependency Inversion Principle**
+
+The **Dependency Inversion Principle (DIP)** states:
+
+> High-level modules should not depend on low-level modules. Both should depend on abstractions.
+
+This means:
+
+- High-level modules should depend on interfaces or abstract classes, not on concrete implementations.
+- Low-level modules should implement these abstractions, allowing their details to be swapped out without changing the high-level modules.
+
+### Benefits of DI for Testing
+
+#### A. Easier Substitution of Dependencies
+
+- **Without DI**:
+    - Classes instantiate their dependencies directly, leading to tightly coupled code that is difficult to isolate during testing.
+- **With DI**:
+    - Dependencies are provided externally, allowing you to substitute real implementations with mock or fake objects during testing.
+
+**Example**: A `GameManager` that logs messages can accept an `ILogger` interface. In a test environment, you can pass a mock `ILogger` that captures logs instead of outputting them to a console or file.
+```c#
+ILogger mockLogger = new MockLogger();
+GameManager gameManager = new GameManager(mockLogger);
+```
+
+This allows you to test the behavior of `GameManager` independently of the logging implementation.
+
+---
+
+#### B. Focused Unit Testing
+
+- **Without DI**:
+    - Testing a class often involves testing its dependencies as well, leading to complex and unreliable tests.
+- **With DI**:
+    - Classes can be tested in isolation by injecting controlled, test-specific dependencies. This ensures that only the class being tested is under scrutiny, leading to more focused and reliable tests.
+
+**Example**: Testing a `PaymentProcessor` class is easier if its dependency on a `PaymentGateway` service can be replaced with a mock implementation. This avoids the need to interact with external services during tests.
+
+---
+
+#### C. Reduction of Side Effects
+
+- **Without DI**:
+    - Hardcoded dependencies might perform actions (e.g., writing to a file, querying a database) that introduce side effects during testing.
+- **With DI**:
+    - Mock dependencies eliminate side effects, ensuring that tests remain isolated and predictable.
+
+---
+
+### Benefits of DI for Modularity
+
+#### A. Decoupling of Components
+
+- **Without DI**:
+    - Components are tightly coupled, as classes directly instantiate their dependencies.
+    - Changes to one component often require changes to others.
+- **With DI**:
+    - Dependencies are injected through constructors or properties, decoupling the high-level logic from low-level implementations. This separation allows components to evolve independently.
+
+**Example**: A `CharacterManager` can depend on an `ICharacterRepository` abstraction, enabling the use of different storage mechanisms (e.g., database, in-memory, file) without modifying the `CharacterManager`.
+
+---
+
+#### B. Improved Reusability
+
+- **Without DI**:
+    - Classes tightly bound to specific implementations are less reusable in different contexts.
+- **With DI**:
+    - Classes depend on abstractions, making them reusable in multiple contexts by injecting different implementations.
+
+**Example**: A `NotificationService` can be reused across modules by injecting different `INotificationSender` implementations (e.g., email, SMS, push notifications).
+
+---
+
+#### C. Flexible Configuration
+
+- **Without DI**:
+    - Changing a dependency (e.g., replacing a logging mechanism) requires modifying the dependent class directly.
+- **With DI**:
+    - Dependencies can be configured externally, promoting flexibility and reducing the risk of introducing bugs when changes are needed.
+
+**Example**: Switching from a `ConsoleLogger` to a `FileLogger` in an application is as simple as passing the desired implementation during initialization, without altering any business logic.
+
+---
+
+#### D. Encourages Interface-Driven Design
+
+- **Without DI**:
+    - Classes often depend on concrete implementations, limiting flexibility and scalability.
+- **With DI**:
+    - Classes depend on interfaces or abstractions, fostering a design where implementation details can vary without affecting high-level modules.
+
+**Example**: A `PaymentService` that depends on an `IPaymentProcessor` interface can support different payment gateways (e.g., PayPal, Stripe, custom implementations) without altering the `PaymentService`.

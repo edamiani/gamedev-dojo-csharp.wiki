@@ -403,6 +403,26 @@ public class AbilityContainer<T>
 
 In this example, `AbilityContainer<T>` can store any type specified when an instance is created, ensuring type safety while maintaining flexibility.
 
+### **SOLID Principles in Context**
+
+1. **Single Responsibility Principle (SRP)**:
+    
+    - The `AbilityContainer<T>` is solely responsible for managing and providing access to abilities. It separates this responsibility from the logic of the abilities themselves.
+    - Individual abilities (`AttackAbility`, `HealAbility`, etc.) encapsulate their own behavior, adhering to SRP.
+2. **Open/Closed Principle (OCP)**:
+    
+    - The `AbilityContainer<T>` is generic, making it open to any ability type without requiring changes to its implementation. New abilities can be added by implementing the appropriate interfaces.
+3. **Liskov Substitution Principle (LSP)**:
+    
+    - The abilities stored in the `AbilityContainer<T>` must implement a common interface (e.g., `IAbility`). This ensures that any ability can be substituted without altering the container’s behavior.
+    - The `AbilityContainer<T>` itself can be extended (e.g., by subclassing) without breaking its substitutability.
+4. **Interface Segregation Principle (ISP)**:
+    
+    - Abilities implement specific interfaces, such as `IAbility` or `IAttack`, ensuring focused and lightweight contracts. This avoids forcing abilities to implement irrelevant methods.
+5. **Dependency Inversion Principle (DIP)**:
+    
+    - The `AbilityContainer<T>` depends on abstractions (`T` constrained by `IAbility` or similar), not on specific implementations. This allows for flexible and reusable code, as the container can work with any class that implements the required abstraction.
+
 
 ## Kata 4 - Applying the Liskov Substitution Principle (LSP)
 

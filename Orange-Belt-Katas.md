@@ -689,7 +689,7 @@ You can design the system using any combination of inheritance, interfaces, and 
 
 ### Requirements
 
-1. Battle Simulation
+**1. Battle Simulation**
 
 - **Game Loop**:
     
@@ -755,8 +755,6 @@ public interface IAbility
     
     - Use generics for flexibility, such as an `AbilityContainer<T>` that stores abilities and actions dynamically.
 
----
-
 **4. Implementing SOLID Principles**
 
 - **Single Responsibility Principle (SRP)**:
@@ -783,8 +781,6 @@ public interface IAbility
     - High-level modules (e.g., `GameManager`) should depend on abstractions, not concrete implementations.
     - Use dependency injection to supply dependencies like event systems, logging, or ability containers.
 
----
-
 **5. Events and Delegates**
 
 - **Event Handling**:
@@ -802,6 +798,7 @@ public event Action<int> HealthChanged;
 ```c#
 Action<Character> attackAction = (target) => target.TakeDamage(10);
 ```
+
 **6. Dependency Injection**
 
 - **Inject Dependencies**:
@@ -823,8 +820,6 @@ public class Game
 - **Avoid Creating Dependencies Internally**:
     
     - Classes should not instantiate their own dependencies but should receive them externally.
-
----
 
 **7. User Interface**
 

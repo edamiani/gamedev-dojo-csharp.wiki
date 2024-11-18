@@ -689,7 +689,7 @@ You can design the system using any combination of inheritance, interfaces, and 
 
 ### Requirements
 
-#### 1. Battle Simulation
+1. Battle Simulation
 
 - **Game Loop**:
     
@@ -708,7 +708,7 @@ You can design the system using any combination of inheritance, interfaces, and 
         - `Mana`
         - `Status effects` (e.g., poisoned, stunned, buffed)
 
-#### **2. Characters and Roles**
+**2. Characters and Roles**
 
 - You may choose **how** to model characters and roles:
     
@@ -727,7 +727,7 @@ You can design the system using any combination of inheritance, interfaces, and 
         - `TakeDamage(int amount)`: Reduces the character’s health.
         - `Heal(int amount)`: Restores the character’s health.
 
-#### **3. Abilities and Actions**
+**3. Abilities and Actions**
 
 - **Abilities**:
     
@@ -757,7 +757,7 @@ public interface IAbility
 
 ---
 
-### **4. Implementing SOLID Principles**
+**4. Implementing SOLID Principles**
 
 - **Single Responsibility Principle (SRP)**:
     
@@ -785,7 +785,7 @@ public interface IAbility
 
 ---
 
-### **5. Events and Delegates**
+**5. Events and Delegates**
 
 - **Event Handling**:
     
@@ -802,7 +802,7 @@ public event Action<int> HealthChanged;
 ```c#
 Action<Character> attackAction = (target) => target.TakeDamage(10);
 ```
-### **6. Dependency Injection**
+**6. Dependency Injection**
 
 - **Inject Dependencies**:
     
@@ -826,7 +826,7 @@ public class Game
 
 ---
 
-### **7. User Interface**
+**7. User Interface**
 
 - **Console UI**:
     
@@ -838,25 +838,9 @@ public class Game
     
     - The UI should interact with the game logic through interfaces and events, adhering to DIP.
 
----
+### Example Console Output
 
-### **Expected Skill Outcomes**
-
-- **Design and Implementation**:
-    
-    - Ability to create a moderately complex system using SOLID principles.
-    - Skill in leveraging interfaces, polymorphism, and composition.
-- **Advanced C# Features**:
-    
-    - Proficiency in generics, delegates, events, and dependency injection.
-- **Problem-Solving**:
-    
-    - Capacity to integrate multiple concepts into a cohesive solution.
-    - Experience in refactoring code for improved design.
-
-### Example Console Output: User-Driven Actions
-
-#### Scenario
+**Scenario**
 
 - **Teams**:
     
@@ -864,7 +848,7 @@ public class Game
     - **Team Beta**: Mage Bran, Warrior Cara.
     
 - **Turn Order**: Arin → Bran → Dalia → Cara.
-#### Battle Simulation Output
+**Battle Simulation Output**
 
 > Note: This is a sample output, you don't have to follow exactly what is presented here.
 

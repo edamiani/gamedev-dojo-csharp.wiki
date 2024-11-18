@@ -570,7 +570,7 @@ This means:
 **Example**: A `GameManager` that logs messages can accept an `ILogger` interface. In a test environment, you can pass a mock `ILogger` that captures logs instead of outputting them to a console or file.
 ```c#
 ILogger mockLogger = new MockLogger();
-GameManager gameManager = new GameManager(mockLogger);
+Game game = new Game(mockLogger);
 ```
 
 This allows you to test the behavior of `GameManager` independently of the logging implementation.

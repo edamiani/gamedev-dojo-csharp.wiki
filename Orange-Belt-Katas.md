@@ -157,7 +157,7 @@ Implement Basic Actions:
 
 Event Subscription:
 
-- In your Program or GameManager class, create two characters and subscribe to their HealthChanged events.
+- In your Program or Game class, create two characters and subscribe to their HealthChanged events.
 - When the event is triggered, display a message indicating the character's new health.
 
 **Expected Skill Outcome**
@@ -177,13 +177,13 @@ Refined Action Implementation with ISP:
 
 Encapsulate Events Using DIP:
 
-- Create a GameEventManager class that manages event subscriptions and notifications.
+- Create a EventSystem class that manages event subscriptions and notifications.
 - Characters should not directly handle event subscriptions; instead, they should depend on abstractions provided by interfaces.
-- Use delegates and events to notify the GameEventManager of actions like Attack, Heal, or SpecialActionPerformed.
+- Use delegates and events to notify the EventSystem of actions like Attack, Heal, or SpecialActionPerformed.
 
 Dynamic Event Handling:
 
-- The GameEventManager should handle events and provide appropriate responses, such as updating the game state or triggering other actions.
+- The EventSystem should handle events and provide appropriate responses, such as updating the game state or triggering other actions.
 - Implement additional events, such as OnSpecialActionPerformed, to demonstrate how events can coordinate complex interactions.
 
 **Expected Skill Outcome**
@@ -533,7 +533,7 @@ Goblin's health: 58.
     - Define **what** the system should do.
     - Tend to be abstract, focusing on orchestration and coordination rather than implementation details.
     - Examples:
-        - A `GameManager` class responsible for orchestrating game flow.
+        - A `Game` class responsible for orchestrating game flow.
         - A `CharacterManager` class handling character interactions.
 2. **Low-Level Modules**:
     
@@ -567,13 +567,13 @@ This means:
 - **With DI**:
     - Dependencies are provided externally, allowing you to substitute real implementations with mock or fake objects during testing.
 
-**Example**: A `GameManager` that logs messages can accept an `ILogger` interface. In a test environment, you can pass a mock `ILogger` that captures logs instead of outputting them to a console or file.
+**Example**: A `Game`class that logs messages can accept an `ILogger` interface. In a test environment, you can pass a mock `ILogger` that captures logs instead of outputting them to a console or file.
 ```c#
 ILogger mockLogger = new MockLogger();
 Game game = new Game(mockLogger);
 ```
 
-This allows you to test the behavior of `GameManager` independently of the logging implementation.
+This allows you to test the behavior of `Game` independently of the logging implementation.
 
 ---
 
@@ -760,7 +760,7 @@ public interface IAbility
 - **Single Responsibility Principle (SRP)**:
     
     - Each class or module should focus on a single task.
-    - Examples: `Character`, `Ability`, `GameManager`, `EventSystem`.
+    - Examples: `Character`, `Ability`, `Game`, `EventSystem`.
 - **Open/Closed Principle (OCP)**:
     
     - The system should be open for extension but closed for modification.
@@ -778,7 +778,7 @@ public interface IAbility
         - `ISpellCast` for magical actions.
 - **Dependency Inversion Principle (DIP)**:
     
-    - High-level modules (e.g., `GameManager`) should depend on abstractions, not concrete implementations.
+    - High-level modules (e.g., `Game`) should depend on abstractions, not concrete implementations.
     - Use dependency injection to supply dependencies like event systems, logging, or ability containers.
 
 **5. Events and Delegates**

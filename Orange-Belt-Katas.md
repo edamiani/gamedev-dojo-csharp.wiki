@@ -135,6 +135,18 @@ character.PrimaryAction = () => Console.WriteLine($"{character.Name} performs a 
 
 Here, PrimaryAction is assigned a lambda representing a healing action, enabling polymorphic behavior without inheritance.
 
+### **SOLID Principles in Context**
+
+1. **Single Responsibility Principle (SRP)**:
+    
+    - Each character (e.g., `Warrior`, `Healer`) is responsible for performing its own **primary action** (attack or heal).
+    - Actions are encapsulated in lambdas, ensuring that the logic for a specific behavior is localized and not scattered across the codebase.
+2. **Open/Closed Principle (OCP)**:
+    
+    - You can easily add new character types or actions by defining new lambdas or assigning new `Action` delegates, without modifying the existing `Character` class or roles.
+3. **Dependency Inversion Principle (DIP)**:
+    
+    - By assigning actions dynamically using lambdas, characters depend on **abstract behavior** (the lambda) rather than a hardcoded implementation. This sets the stage for dependency injection in later katas.
 
 
 ## Kata 2: Delegates and Events in Practice
@@ -258,9 +270,30 @@ public interface IAttack
 
 Classes like Warrior can implement IAttack to define attack behavior.
 
-**5. Dependency Inversion Principle (DIP)**
+### **SOLID Principles in Context**
 
-DIP suggests that high-level modules should not depend on low-level modules but on abstractions. By using interfaces and a GameEventManager, we decouple classes and promote a more flexible architecture.
+1. **Single Responsibility Principle (SRP)**:
+    
+    - Delegates and events isolate specific responsibilities:
+        - Delegates define what actions can be performed.
+        - Events handle notifications about state changes (e.g., health or mana updates).
+    - Each class or component has a distinct role, such as raising events or subscribing to them.
+2. **Open/Closed Principle (OCP)**:
+    
+    - New event subscribers can be added dynamically without modifying the event publisher’s code.
+    - For example, you can add a `UIManager` to listen for `HealthChanged` events without changing the `Character` class.
+3. **Liskov Substitution Principle (LSP)**:
+    
+    - Subscribers to events (e.g., `UIManager`, `GameManager`) interact with the abstract concept of an event, ensuring that substituting one subscriber for another does not break the system.
+4. **Interface Segregation Principle (ISP)**:
+    
+    - Events and delegates encourage small, focused contracts. For instance:
+        - A `HealthChanged` event focuses on notifying health updates.
+        - A `ManaChanged` event focuses on notifying mana updates.
+    - This prevents a general-purpose event system from becoming bloated.
+5. **Dependency Inversion Principle (DIP)**:
+    
+    - The event system relies on abstractions (e.g., event handlers) rather than concrete implementations. The publisher (e.g., `Character`) doesn’t need to know the details of its subscribers, promoting loose coupling.
 
 
 

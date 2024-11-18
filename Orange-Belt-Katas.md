@@ -641,3 +641,297 @@ This allows you to test the behavior of `GameManager` independently of the loggi
     - Classes depend on interfaces or abstractions, fostering a design where implementation details can vary without affecting high-level modules.
 
 **Example**: A `PaymentService` that depends on an `IPaymentProcessor` interface can support different payment gateways (e.g., PayPal, Stripe, custom implementations) without altering the `PaymentService`.
+
+
+
+## Exam Kata - SOLID Battle Arena
+
+### Goal
+
+Design and implement a **Battle Arena** game system that is modular, extensible, and maintainable. The system should demonstrate a strong understanding of **SOLID principles** and intermediate-level features such as lambdas, delegates, events, generics, and dependency injection. You will have flexibility in choosing how to structure characters, roles, abilities, and actions, provided they adhere to SOLID principles.
+
+You can design the system using any combination of inheritance, interfaces, and composition, provided:
+
+- The system remains modular and extensible.
+- It adheres to SOLID principles.
+
+### Expected Game Flow
+
+- **User Input for Actions**:
+    
+    - During each turn, the player chooses an action for the active character.
+    - Actions can include:
+        - Attacking an enemy.
+        - Healing an ally.
+        - Casting a spell.
+    - The available actions depend on the character’s role and state.
+    
+- **Simplified Flow**:
+    
+    - Characters act in a fixed turn order.
+    - The game prompts the player for input at the start of each character's turn.
+    
+- **Action Selection**:
+    
+    - Display a menu of available actions for the character.
+    - Let the player choose an action and its target (if applicable).
+    
+- **State Feedback**:
+    
+    - After each action, display the updated state of all characters (e.g., health, mana).
+    - Provide feedback on the outcome of the action (e.g., "Mage Bran casts Fireball on Warrior Arin for 25 damage.").
+
+- **Win Condition**:
+    
+    - The game ends when one team is entirely incapacitated (health reduced to 0 for all characters).
+
+---
+
+### Requirements
+
+#### 1. Battle Simulation
+
+- **Game Loop**:
+    
+    - Implement a turn-based battle system where characters take turns performing actions.
+    - The loop should run until a win condition is met (e.g., all characters on one team are defeated).
+
+- **Action Selection**:
+    
+    - Characters decide which action to perform based on the game state (e.g., attack an enemy, heal an ally, cast a spell).
+    - The decision-making process can vary depending on the character's design.
+
+- **State Management**:
+    
+    - Track each character's state, including:
+        - `Health`
+        - `Mana`
+        - `Status effects` (e.g., poisoned, stunned, buffed)
+
+#### **2. Characters and Roles**
+
+- You may choose **how** to model characters and roles:
+    
+    - Characters may be implemented as base classes, with roles as derived classes.
+    - Alternatively, characters may have a `Role` property (composition over inheritance), where roles are implemented as separate classes or interfaces.
+    - Both approaches should adhere to the **Liskov Substitution Principle (LSP)**.
+- **Base Character Class** (or equivalent):
+    
+    - Core properties might include:
+        - `Name`
+        - `Health`
+        - `Mana`
+        - `Status` (e.g., buffs, debuffs)
+    - Methods to include:
+        - `PerformAction()`: Executes the character’s primary action.
+        - `TakeDamage(int amount)`: Reduces the character’s health.
+        - `Heal(int amount)`: Restores the character’s health.
+
+#### **3. Abilities and Actions**
+
+- **Abilities**:
+    
+    - Represent the individual actions a character can perform (e.g., attack, heal, cast a spell).
+    - Each ability should adhere to an interface, such as:
+```c#
+public interface IAbility
+{
+    void Execute(Character target);
+}
+```
+
+- Examples:
+        - `AttackAbility`: Causes damage to a target.
+        - `HealAbility`: Restores health to a target.
+        - `SpellAbility`: Inflicts status effects or buffs.
+- **Relationship Between Actions and Abilities**:
+    - Conceptually, **abilities** are behaviors a character can perform (e.g., attack, heal).
+	- **Actions** can refer to how those abilities are executed (e.g., through lambdas, methods, or `IAbility` classes).
+    - **Abilities and Actions** are interchangeable terms in this kata. Whether you model them as `IAbility` implementations or simple lambdas is up to you.
+    - Example flexibility:
+        - Actions can be **method references** or **lambdas** encapsulating behavior.
+        - Abilities can be **classes** implementing `IAbility` for more structured behavior.
+- **Generics**:
+    
+    - Use generics for flexibility, such as an `AbilityContainer<T>` that stores abilities and actions dynamically.
+
+---
+
+### **4. Implementing SOLID Principles**
+
+- **Single Responsibility Principle (SRP)**:
+    
+    - Each class or module should focus on a single task.
+    - Examples: `Character`, `Ability`, `GameManager`, `EventSystem`.
+- **Open/Closed Principle (OCP)**:
+    
+    - The system should be open for extension but closed for modification.
+    - Adding new abilities, roles, or actions should not require changes to existing code.
+- **Liskov Substitution Principle (LSP)**:
+    
+    - Ensure that derived classes or roles can substitute the base class without altering the correctness of the system.
+    - Use interfaces or polymorphism to ensure substitutability of abilities and roles.
+- **Interface Segregation Principle (ISP)**:
+    
+    - Avoid bloated interfaces by creating specific ones.
+    - For example:
+        - `IAttack` for offensive actions.
+        - `IHeal` for restorative actions.
+        - `ISpellCast` for magical actions.
+- **Dependency Inversion Principle (DIP)**:
+    
+    - High-level modules (e.g., `GameManager`) should depend on abstractions, not concrete implementations.
+    - Use dependency injection to supply dependencies like event systems, logging, or ability containers.
+
+---
+
+### **5. Events and Delegates**
+
+- **Event Handling**:
+    
+    - Use events to notify the game system about character state changes (e.g., `HealthChanged`, `ManaChanged`).
+    - Example:
+```c#
+public event Action<int> HealthChanged;
+```
+
+**Delegates and Actions**:
+
+- Use `Action` delegates for flexible, inline logic when assigning abilities or processing game events.
+- Example:
+```c#
+Action<Character> attackAction = (target) => target.TakeDamage(10);
+```
+### **6. Dependency Injection**
+
+- **Inject Dependencies**:
+    
+    - Supply dependencies such as event systems or ability containers via constructor injection.
+    - Example:
+```c#
+public class Game
+{
+    private readonly IEventSystem _eventSystem;
+    
+    public Game(IEventSystem eventSystem)
+    {
+        _eventSystem = eventSystem;
+    }
+}
+```
+
+- **Avoid Creating Dependencies Internally**:
+    
+    - Classes should not instantiate their own dependencies but should receive them externally.
+
+---
+
+### **7. User Interface**
+
+- **Console UI**:
+    
+    - Display game state information, such as:
+        - Characters’ health and mana.
+        - Actions performed each turn.
+    - Allow simple user input if desired (e.g., selecting an action for a character).
+- **UI Decoupled from Logic**:
+    
+    - The UI should interact with the game logic through interfaces and events, adhering to DIP.
+
+---
+
+### **Expected Skill Outcomes**
+
+- **Design and Implementation**:
+    
+    - Ability to create a moderately complex system using SOLID principles.
+    - Skill in leveraging interfaces, polymorphism, and composition.
+- **Advanced C# Features**:
+    
+    - Proficiency in generics, delegates, events, and dependency injection.
+- **Problem-Solving**:
+    
+    - Capacity to integrate multiple concepts into a cohesive solution.
+    - Experience in refactoring code for improved design.
+
+### Example Console Output: User-Driven Actions
+
+#### Scenario
+
+- **Teams**:
+    
+    - **Team Alpha**: Warrior Arin, Healer Dalia.
+    - **Team Beta**: Mage Bran, Warrior Cara.
+    
+- **Turn Order**: Arin → Bran → Dalia → Cara.
+#### Battle Simulation Output
+
+> Note: This is a sample output, you don't have to follow exactly what is presented here.
+
+```
+--- Welcome to the Battle Arena! ---
+Team Alpha: Warrior Arin, Healer Dalia
+Team Beta: Mage Bran, Warrior Cara
+
+Starting the battle...
+
+Turn 1: Warrior Arin (Team Alpha)
+Choose an action:
+1. Attack
+2. Defend
+3. Pass
+Enter your choice: 1
+Choose a target:
+1. Mage Bran (Team Beta)
+2. Warrior Cara (Team Beta)
+Enter your target: 1
+- Warrior Arin attacks Mage Bran for 15 damage!
+  >> Mage Bran's health: 85
+
+Turn 2: Mage Bran (Team Beta)
+Choose an action:
+1. Fireball (Costs 10 mana)
+2. Ice Blast (Costs 15 mana)
+3. Pass
+Enter your choice: 1
+Choose a target:
+1. Warrior Arin (Team Alpha)
+2. Healer Dalia (Team Alpha)
+Enter your target: 1
+- Mage Bran casts Fireball on Warrior Arin for 25 damage!
+  >> Warrior Arin's health: 95
+  >> Mage Bran's mana: 90
+
+Turn 3: Healer Dalia (Team Alpha)
+Choose an action:
+1. Heal Warrior Arin
+2. Heal Yourself
+3. Pass
+Enter your choice: 1
+- Healer Dalia heals Warrior Arin for 20 health!
+  >> Warrior Arin's health: 115
+  >> Healer Dalia's mana: 70
+
+Turn 4: Warrior Cara (Team Beta)
+Choose an action:
+1. Attack
+2. Pass
+Enter your choice: 1
+Choose a target:
+1. Warrior Arin (Team Alpha)
+2. Healer Dalia (Team Alpha)
+Enter your target: 2
+- Warrior Cara attacks Healer Dalia for 10 damage!
+  >> Healer Dalia's health: 90
+
+--- End of Turn 1 ---
+Current Status:
+Team Alpha:
+- Warrior Arin: Health = 115, Mana = N/A
+- Healer Dalia: Health = 90, Mana = 70
+Team Beta:
+- Mage Bran: Health = 85, Mana = 90
+- Warrior Cara: Health = 100, Mana = N/A
+
+Press Enter to continue to the next turn...
+```

@@ -51,16 +51,18 @@ Dynamic Action Execution:
 Starting actions based on character health...
 
 Characters attacking first (health < 50):
-Bran is attacking first due to low health! Health: 30
-
-Dalia is prioritizing healing for Bran who has the lowest health.
+Bran is attacking first due to low health!
+Bran is standing by with health: 30
+Bran charges with a fierce attack!
 
 Additional character actions based on role:
 Arin is standing by with health: 90
 Arin charges with a fierce attack!
-Dalia is healing someone with low health!
-Dalia performs a powerful healing spell!
-Bran charges with a fierce attack!
+
+Dalia is prioritizing healing for Bran who has the lowest health.
+Dalia heals Bran for 15 health!
+Bran's health: 45
+
 Cara is standing by with health: 70
 Cara charges with a fierce attack!
 ```

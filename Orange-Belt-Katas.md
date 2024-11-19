@@ -52,7 +52,6 @@ Starting actions based on character health...
 
 Characters attacking first (health < 50):
 Bran is attacking first due to low health! Health: 30
-Dalia is attacking first due to low health! Health: 40
 
 Dalia is prioritizing healing for Bran who has the lowest health.
 
@@ -61,7 +60,6 @@ Arin is standing by with health: 90
 Arin charges with a fierce attack!
 Dalia is healing someone with low health!
 Dalia performs a powerful healing spell!
-Bran is attacking first due to low health! Health: 30
 Bran charges with a fierce attack!
 Cara is standing by with health: 70
 Cara charges with a fierce attack!

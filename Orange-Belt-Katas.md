@@ -27,6 +27,7 @@ Invoke Actions Dynamically:
 Goal: Build on Level 1 by applying SRP and OCP for a more modular, maintainable design that follows SOLID principles.
 
 **Requirements**
+
 Refined Character Creation with SRP:
 
 - Maintain Warrior and Healer characters, but separate each action into its own CharacterRole class (e.g., WarriorRole, HealerRole) that contains specific behavior properties, following SRP.

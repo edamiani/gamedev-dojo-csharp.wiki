@@ -70,11 +70,9 @@ Boolean variables' names usually should start with `is`, `has`, or `should`, imp
 **Requirements:**
 
 1. Declare and initialize the following variables:
-    - Name: `string`
     - Health Points: `int`
     - Attack Power: `float`
     - Experience Points: `float`
-    - Is Paralyzed: `bool`
     - Currency Amount: `double`
 2. Demonstrate the following conversions:
     - Implicit Conversion: Convert `healthPoints` (int) to `double`.
@@ -88,8 +86,8 @@ Boolean variables' names usually should start with `is`, `has`, or `should`, imp
 ```
 Health as double (implicit conversion): 100
 Attack Power as int (explicit conversion): 30
-Experience as int (using Convert): 250
-Gold Coins (parsed from string): 150.3333333
+Experience as int (using Convert.Int32): 250
+Currency Amount (parsed from string): 150.3333333
 Parsing failed: 'invalid' is not a number.
 ```
 

@@ -59,7 +59,7 @@ Rank: 'S'
     - **char**: Single characters, useful for ranks or identifiers (e.g., rank).
 
 ### Note 1
-In C#, private members and local variables usually follow the camelCase convention, where each word in a variable name begins with a capital letter, except for the first word (e.g., unnecessarilyBigVariableName). Private members usually also prepend an underscore to the variable name (e.g., _unnecessarilyBigVariableName). You can check Microsoft's C# coding conventions here:
+In C#, private members and local variables usually follow the `camelCase` convention, where each word in a variable name begins with a capital letter, except for the first word (e.g., `unnecessarilyBigVariableName`). Private members usually also prepend an underscore to the variable name (e.g., `_unnecessarilyBigVariableName`). You can check Microsoft's C# coding conventions here:
 
 [C# identifier naming rules and conventions](https://learn.microsoft.com/en-us/dotnet/csharp/fundamentals/coding-style/identifier-names#naming-conventions)
 

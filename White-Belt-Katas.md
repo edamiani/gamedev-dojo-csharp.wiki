@@ -34,6 +34,7 @@ Fantastic! You seem ready to take on any challenge!
     - Attack Power: `float`
     - Is Paralyzed: `bool`
     - Currency Amount: `double`
+    - Rank: `char`
 3. Display each variable’s value on the console.
 
 **Expected Outcome:** The program should display each variable’s name and value, confirming they are correctly declared and initialized. Example output:
@@ -43,6 +44,7 @@ Health Points: 100
 Attack Power: 15.5
 Is Paralyzed: True
 Gold Coins: 24.75
+Rank: 'S'
 ```
 
 **C# Features:**

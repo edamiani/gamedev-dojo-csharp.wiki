@@ -70,6 +70,7 @@ Boolean variables' names usually should start with `is`, `has`, or `should`, imp
 **Requirements:**
 
 1. Declare and initialize the following variables:
+    - Name: `string`
     - Health Points: `int`
     - Attack Power: `float`
     - Experience Points: `float`

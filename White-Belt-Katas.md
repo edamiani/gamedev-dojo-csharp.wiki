@@ -20,10 +20,10 @@ Fantastic! You seem ready to take on any challenge!
 ```
 
 ## C# Features
-- **Console.WriteLine**: Outputs text to the console. For example, `Console.WriteLine("Hello")` prints "Hello" on the screen.
-- **Console.ReadLine**: Waits for user input and returns it as a string, which can be stored in a variable.
+- **Console.WriteLine()**: Outputs text to the console. For example, `Console.WriteLine("Hello")` prints "Hello" on the screen.
+- **Console.ReadLine()**: Waits for user input and returns it as a string, which can be stored in a variable.
 - **String Interpolation (`$"{variable}"`)**: Allows embedding variables directly into strings for a clean and readable format.
-- **int.Parse**: Converts a string to an integer. It throws an error if the string isn’t a valid number, so it’s useful when the input is known to be numeric.
+- **int.Parse()**: Converts a string to an integer. It throws an error if the string isn’t a valid number, so it’s useful when the input is known to be numeric.
 
 # 2. Mini-Kata 1 - Variable Practice
 **Requirements:**
@@ -79,7 +79,7 @@ Boolean variables' names usually should start with `is`, `has`, or `should`, imp
     - Implicit Conversion: Convert `healthPoints` (int) to `double`.
     - Explicit Conversion (Casting): Convert `attackPower` (float) to `int`.
     - Using the `Convert` Class: Convert `experiencePoints` (double) to `int`.
-    - Parsing a `string` to a `double` by converting `"150.3333333"` to a `double` value.
+    - Safe Conversion using `TryParse`: Parsing a `string` to a `double` by converting `"150.3333333"` to a `double` value.
     - Safe Conversion using `TryParse`: Attempt to parse an invalid string (e.g., the character's name) to an integer and check if it’s successful.
 3. Display all variables and results of conversions in the console.
 
@@ -89,18 +89,32 @@ Health as double (implicit conversion): 100
 Attack Power as int (explicit conversion): 30
 Experience as int (using Convert.Int32): 250
 Currency Amount (parsed from string): 150.3333333
-Parsing failed: 'invalid' is not a number.
+Parsing: Invalid conversion from string to double.
 ```
 
 **C# Features**:
 - **Implicit Conversion**: Automatically converts compatible types, such as `int` to `double`.
 - **Explicit Conversion**: Casts incompatible types when the potential data loss is acceptable, like converting `float` to `int` with `(int)attackPower`.
-- **Convert.ToInt32**: Part of the `Convert` class, it rounds numbers to the nearest integer for safer conversions than `int.Parse`.
-- **TryParse**: Safely converts a string by outputting `false` if the conversion fails. For example:
+- **Convert.ToInt32()**: Part of the `Convert` class, this method rounds numbers to the nearest integer for safer conversions than `int.Parse`.
+- **TryParse()**: Safely converts a string by outputting `false` if the conversion fails. For example:
 ```c#
 if (int.TryParse("123", out int result)) 
 { 
 	/* result now holds 123 */ 
+}
+```
+
+Depending on your operating system's configuration, the string "150.333333" might not be correctly converted to a double (for instance, if your country uses a comma as a decimal separator). To ensure it will be converted, you can instantiate a `NumberFormatInfo` and pass it to `double.TryParse()` like this (notice that this version of `double.TryParse()` takes four parameters instead of two):
+
+```c#
+var numberFormatInfo = new NumberFormatInfo
+{
+    CurrencyDecimalSeparator = "."
+};
+
+if(double.TryParse("150.333333", NumberStyles.Number, numberFormatInfo, out double result))
+{
+    currencyAmount = result;
 }
 ```
 

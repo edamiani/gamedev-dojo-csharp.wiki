@@ -104,7 +104,7 @@ if (int.TryParse("123", out int result))
 }
 ```
 
-Depending on your operating system's configuration, the string "150.333333" might not be correctly converted to a double (for instance, if your country uses a comma as a decimal separator). To ensure it will be converted, you can instantiate a `NumberFormatInfo` and pass it to `double.TryParse()` like this (notice that this version of `double.TryParse()` takes four parameters instead of two):
+Depending on your operating system's configuration, the string "150.333333" might not be correctly converted to a `double` (for instance, if your country uses a comma as a decimal separator). To ensure it will be converted, you can instantiate a `NumberFormatInfo` and pass it to `double.TryParse()` like this (notice that this version of `double.TryParse()` takes four parameters instead of two):
 
 ```c#
 var numberFormatInfo = new NumberFormatInfo

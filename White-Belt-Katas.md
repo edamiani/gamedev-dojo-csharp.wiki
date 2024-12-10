@@ -167,13 +167,14 @@ else
     - Magic Ability: `bool`
     - Rank: `char`
 2. Display each attribute and its value in the console.
-3. Calculate and display the points needed for the character to reach the next level.
+3. Calculate the total health points using the formula "Level * 20".
+4. Calculate and display the points needed for the character to reach the next level.
 
 **Expected Outcome:** Each attribute should be displayed, and the program should also calculate and display points needed for the next level. Example output:
 ```
 Character Name: Lira
 Level: 5
-Health Points: 75.5
+Health Points: 100
 Experience Points: 1025.75
 Has Magic Ability: True
 Rank: A
